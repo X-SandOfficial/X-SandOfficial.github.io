@@ -6,10 +6,20 @@ if (savedTheme) {
   root.dataset.theme = savedTheme;
 }
 
+const setThemeMeta = () => {
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', root.dataset.theme === 'light' ? '#f3f2ee' : '#090b0f');
+  }
+};
+
+setThemeMeta();
+
 toggle?.addEventListener('click', () => {
   const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   root.dataset.theme = nextTheme;
   localStorage.setItem('x-sand-theme', nextTheme);
+  setThemeMeta();
 });
 
 const menuToggle = document.querySelector('.menu-toggle');
@@ -28,6 +38,15 @@ mobileNav?.querySelectorAll('a').forEach((link) => {
     menuToggle?.setAttribute('aria-label', 'Åbn menu');
     mobileNav.classList.remove('open');
   });
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && mobileNav?.classList.contains('open')) {
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    menuToggle?.setAttribute('aria-label', 'Åbn menu');
+    mobileNav.classList.remove('open');
+    menuToggle?.focus();
+  }
 });
 
 document.querySelectorAll('.year').forEach((element) => {
