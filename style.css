@@ -75,6 +75,21 @@ button { font: inherit; }
 :root[data-theme="dark"] .logo-dark { display: block; }
 :root[data-theme="light"] .logo-light { display: block; }
 
+.filament-preview-dark,
+.filament-preview-light {
+  display: none;
+}
+
+:root:not([data-theme="light"]) .filament-preview-dark,
+:root[data-theme="dark"] .filament-preview-dark {
+  display: block;
+}
+
+:root[data-theme="light"] .filament-preview-light {
+  display: block;
+}
+
+
 .desktop-nav {
   justify-self: center;
   display: flex;

@@ -2,9 +2,8 @@ const root = document.documentElement;
 const toggle = document.querySelector('.theme-toggle');
 const savedTheme = localStorage.getItem('x-sand-theme');
 
-if (savedTheme) {
-  root.dataset.theme = savedTheme;
-}
+root.dataset.theme = savedTheme || 'dark';
+
 
 const setThemeMeta = () => {
   const themeMeta = document.querySelector('meta[name="theme-color"]');
